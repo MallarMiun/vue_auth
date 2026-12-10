@@ -12,36 +12,11 @@
 
 <script setup>
     import { ref } from 'vue';
-    import { useRouter } from 'vue-router';
 
     const password = ref("");
     const email = ref("");
     const error = ref(null);
-    const router = useRouter();
 
-    const loginUser = async () => {
-        const user = {
-            email: email.value,
-            password: password.value
-        };
-
-        const res = await fetch("http://localhost:5000/users/login", {
-            method: "POST",
-            headers: {
-                "Accept": "application/json",
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(user),
-            credentials: "include"
-        });
-
-        if(res.ok) {
-            error.value = "";
-            router.push("/");
-        } else {
-            error.value = "Fel användarnamn eller lösenord";
-        }
-    };
 </script>
 
 <style scope>
